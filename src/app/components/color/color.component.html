@@ -1,0 +1,16 @@
+<div class="color-root">
+  <div
+    class="swatch"
+    [style.backgroundColor]="color()"
+    aria-label="Color preview"
+  ></div>
+  <input
+    class="color-input"
+    #colorInput
+    (keyup)="updateColor(colorInput.value)"
+    [value]="color()"
+    type="text"
+    placeholder="e.g. #ff0000 or red"
+  />
+  <button class="reset-btn" (click)="resetColor()">Reset</button>
+</div>
