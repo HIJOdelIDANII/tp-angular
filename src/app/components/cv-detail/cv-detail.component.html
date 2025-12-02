@@ -1,0 +1,63 @@
+@if (cv()) {
+<div class="cv-detail-page">
+  <div class="detail-card">
+    <div class="detail-header">
+      <img
+        [src]="cv()!.path"
+        [alt]="cv()!.firstname + ' ' + cv()!.name"
+        class="detail-image"
+      />
+      <div class="header-info">
+        <h1>{{ cv()!.firstname }} {{ cv()!.name }}</h1>
+        <p class="job-title">{{ cv()!.job }}</p>
+      </div>
+    </div>
+
+    <div class="detail-content">
+      <div class="info-grid">
+        <div class="info-item">
+          <i class="fa fa-id-card"></i>
+          <div>
+            <span class="label">ID</span>
+            <span class="value">#{{ cv()!.id }}</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fa fa-birthday-cake"></i>
+          <div>
+            <span class="label">Âge</span>
+            <span class="value">{{ cv()!.age }} ans</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fa fa-credit-card"></i>
+          <div>
+            <span class="label">CIN</span>
+            <span class="value">{{ cv()!.cin }}</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fa fa-briefcase"></i>
+          <div>
+            <span class="label">Poste</span>
+            <span class="value">{{ cv()!.job }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-actions">
+      <button class="btn-back" (click)="onBack()">
+        <i class="fa fa-arrow-left"></i> Retour
+      </button>
+      <button class="btn-delete" (click)="onDelete()">
+        <i class="fa fa-trash"></i> Supprimer
+      </button>
+    </div>
+  </div>
+</div>
+} @else {
+<div class="loading">
+  <p>Chargement...</p>
+</div>
+}

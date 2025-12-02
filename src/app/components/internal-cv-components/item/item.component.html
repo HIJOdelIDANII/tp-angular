@@ -8,4 +8,7 @@
     <h4>{{ cv().firstname }} {{ cv().name }}</h4>
     <p class="job">{{ cv().job }}</p>
   </div>
+  <button class="btn-detail" (click)="onViewDetails($event)">
+    <i class="fa fa-eye"></i> Détails
+  </button>
 </div>
