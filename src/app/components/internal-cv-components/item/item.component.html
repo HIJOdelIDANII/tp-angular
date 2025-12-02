@@ -1,0 +1,11 @@
+<div class="cv-item">
+  <img
+    [src]="cv().path"
+    [alt]="cv().firstname + ' ' + cv().name"
+    class="cv-avatar"
+  />
+  <div class="cv-info">
+    <h4>{{ cv().firstname }} {{ cv().name }}</h4>
+    <p class="job">{{ cv().job }}</p>
+  </div>
+</div>

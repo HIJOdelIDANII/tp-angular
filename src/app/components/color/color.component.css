@@ -31,6 +31,12 @@
   box-shadow: 0 6px 18px rgba(99, 102, 241, 0.12);
 }
 
+
+.color-input.invalid-length:focus {
+  border-color: #ef4444;
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.12);
+}
+
 .reset-btn {
   background-color: #2563eb;
   color: #ffffff;

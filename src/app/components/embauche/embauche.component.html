@@ -1,0 +1,22 @@
+<div class="embauche-container">
+  <h2>Personnes Embauchées</h2>
+  @if (embauches().length === 0) {
+  <p class="no-embauches">Aucune personne embauchée pour le moment</p>
+  } @else {
+  <div class="embauches-list">
+    @for (cv of embauches(); track cv.id) {
+    <div class="embauche-card">
+      <img
+        [src]="cv.path"
+        [alt]="cv.firstname + ' ' + cv.name"
+        class="embauche-avatar"
+      />
+      <div class="embauche-info">
+        <h4>{{ cv.firstname }} {{ cv.name }}</h4>
+        <p>{{ cv.job }}</p>
+      </div>
+    </div>
+    }
+  </div>
+  }
+</div>

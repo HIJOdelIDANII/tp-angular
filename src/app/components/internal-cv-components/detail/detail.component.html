@@ -1,0 +1,40 @@
+<div class="detail-container">
+  <h2>Détail du CV</h2>
+  @if (cv()) {
+  <div class="cv-detail">
+    <div class="detail-header">
+      <img
+        [src]="cv()!.path"
+        [alt]="cv()!.firstname + ' ' + cv()!.name"
+        class="detail-avatar"
+      />
+      <h3>{{ cv()!.firstname }} {{ cv()!.name }}</h3>
+    </div>
+    <div class="detail-body">
+      <div class="detail-item">
+        <span class="label">Poste:</span>
+        <span class="value">{{ cv()!.job }}</span>
+      </div>
+      <div class="detail-item">
+        <span class="label">Âge:</span>
+        <span class="value">{{ cv()!.age }} ans</span>
+      </div>
+      <div class="detail-item">
+        <span class="label">CIN:</span>
+        <span class="value">{{ cv()!.cin }}</span>
+      </div>
+      <div class="detail-item">
+        <span class="label">ID:</span>
+        <span class="value">#{{ cv()!.id }}</span>
+      </div>
+    </div>
+    <div class="detail-actions">
+      <button class="btn-embaucher" (click)="onEmbaucher()">Embaucher</button>
+    </div>
+  </div>
+  } @else {
+  <div class="no-selection">
+    <p>Sélectionnez un CV pour voir les détails</p>
+  </div>
+  }
+</div>

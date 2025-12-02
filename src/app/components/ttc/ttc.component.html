@@ -1,0 +1,50 @@
+<div class="ttc-calculator">
+  <h1 class="title">TTC Calculator</h1>
+
+  <div class="calculator-container">
+    <div class="inputs-section">
+      <div class="input-group">
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" [(ngModel)]="quantity" min="1" />
+      </div>
+
+      <div class="input-group">
+        <label for="priceHT">Price HT (€)</label>
+        <input
+          type="number"
+          id="priceHT"
+          [(ngModel)]="priceHT"
+          min="0"
+          step="0.01"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="tva">TVA (%)</label>
+        <input type="number" id="tva" [(ngModel)]="tva" min="0" max="100" />
+      </div>
+    </div>
+
+    <div class="results-section">
+      <div class="result-box total-ht">
+        <div class="label">Total HT</div>
+        <div class="value">{{ totalHT() | number : "1.2-2" }} €</div>
+      </div>
+
+      <div class="result-box discount" [class.active]="discount() > 0">
+        <div class="label">Discount ({{ discount() }}%)</div>
+        <div class="value">-{{ discountAmount() | number : "1.2-2" }} €</div>
+      </div>
+
+      <div class="result-box tva-box">
+        <div class="label">TVA ({{ tva() }}%)</div>
+        <div class="value">{{ tvaAmount() | number : "1.2-2" }} €</div>
+      </div>
+
+      <div class="result-box total-ttc">
+        <div class="label">Total TTC</div>
+        <div class="value">{{ priceTTC() | number : "1.2-2" }} €</div>
+      </div>
+    </div>
+  </div>
+</div>

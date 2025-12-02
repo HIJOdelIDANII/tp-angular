@@ -9,6 +9,7 @@
     #colorInput
     (keyup)="updateColor(colorInput.value)"
     [value]="color()"
+    [class.invalid-length]="invalidLength()"
     type="text"
     placeholder="e.g. #ff0000 or red"
   />

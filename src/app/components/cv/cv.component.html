@@ -1,0 +1,15 @@
+<div class="cv-container">
+  <div class="row">
+    <div class="col-md-6">
+      <app-liste [cvs]="cvs()" (cvSelected)="onCvSelected($event)"></app-liste>
+    </div>
+    <div class="col-md-6">
+      <app-detail [cv]="selectedCv()"></app-detail>
+    </div>
+  </div>
+  <div class="row" style="margin-top: 30px">
+    <div class="col-md-12">
+      <app-embauche></app-embauche>
+    </div>
+  </div>
+</div>

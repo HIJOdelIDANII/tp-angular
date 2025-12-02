@@ -1,0 +1,8 @@
+<div class="liste-container">
+  <h2>Liste des CVs</h2>
+  <div class="cv-list">
+    @for (cv of cvs(); track cv.id) {
+    <app-item [cv]="cv" (click)="onSelectCv(cv)"></app-item>
+    }
+  </div>
+</div>

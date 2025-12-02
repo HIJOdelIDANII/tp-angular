@@ -1,0 +1,281 @@
+<div class="business-card-editor">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="form-panel">
+          <h2 class="form-title">Edit Business Card</h2>
+
+          <form class="card-form">
+            <div class="form-section">
+              <h4>Front Face Information</h4>
+
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  class="form-control"
+                  [(ngModel)]="name"
+                  name="name"
+                  placeholder="Enter your name"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="profession">Profession / Title</label>
+                <input
+                  type="text"
+                  id="profession"
+                  class="form-control"
+                  [(ngModel)]="profession"
+                  name="profession"
+                  placeholder="e.g., Full Stack Developer"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="quote">Personal Quote</label>
+                <textarea
+                  id="quote"
+                  class="form-control"
+                  [(ngModel)]="quote"
+                  name="quote"
+                  rows="2"
+                  placeholder="Your motivational quote"
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="coverImage">Cover Image</label>
+                <input
+                  type="file"
+                  id="coverImage"
+                  class="form-control"
+                  (change)="onCoverImageSelected($event)"
+                  accept="image/*"
+                />
+                <small class="form-text text-muted"
+                  >Choose an image from your computer</small
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="profileImage">Profile Image</label>
+                <input
+                  type="file"
+                  id="profileImage"
+                  class="form-control"
+                  (change)="onProfileImageSelected($event)"
+                  accept="image/*"
+                />
+                <small class="form-text text-muted"
+                  >Choose an image from your computer</small
+                >
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h4>Back Face Information</h4>
+
+              <div class="form-group">
+                <label for="motto">Motto</label>
+                <input
+                  type="text"
+                  id="motto"
+                  class="form-control"
+                  [(ngModel)]="motto"
+                  name="motto"
+                  placeholder="Your personal motto"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="skills">Skills & Expertise</label>
+                <textarea
+                  id="skills"
+                  class="form-control"
+                  [(ngModel)]="skills"
+                  name="skills"
+                  rows="2"
+                  placeholder="JavaScript, Python, etc."
+                ></textarea>
+              </div>
+
+              <div class="row">
+                <div class="col-sm-4">
+                  <div class="form-group">
+                    <label for="followers">Followers</label>
+                    <input
+                      type="number"
+                      id="followers"
+                      class="form-control"
+                      [(ngModel)]="followers"
+                      name="followers"
+                    />
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="form-group">
+                    <label for="following">Following</label>
+                    <input
+                      type="number"
+                      id="following"
+                      class="form-control"
+                      [(ngModel)]="following"
+                      name="following"
+                    />
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="form-group">
+                    <label for="projects">Projects</label>
+                    <input
+                      type="number"
+                      id="projects"
+                      class="form-control"
+                      [(ngModel)]="projects"
+                      name="projects"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h4>Social Links</h4>
+
+              <div class="form-group">
+                <label for="facebookUrl">Facebook URL</label>
+                <input
+                  type="url"
+                  id="facebookUrl"
+                  class="form-control"
+                  [(ngModel)]="facebookUrl"
+                  name="facebookUrl"
+                  placeholder="https://facebook.com/..."
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="twitterUrl">Twitter URL</label>
+                <input
+                  type="url"
+                  id="twitterUrl"
+                  class="form-control"
+                  [(ngModel)]="twitterUrl"
+                  name="twitterUrl"
+                  placeholder="https://twitter.com/..."
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="linkedinUrl">LinkedIn URL</label>
+                <input
+                  type="url"
+                  id="linkedinUrl"
+                  class="form-control"
+                  [(ngModel)]="linkedinUrl"
+                  name="linkedinUrl"
+                  placeholder="https://linkedin.com/in/..."
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="googleUrl">Google+ URL</label>
+                <input
+                  type="url"
+                  id="googleUrl"
+                  class="form-control"
+                  [(ngModel)]="googleUrl"
+                  name="googleUrl"
+                  placeholder="https://plus.google.com/..."
+                />
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="preview-panel">
+          <h2 class="preview-title">Live Preview</h2>
+
+          <div class="card-container manual-flip" [class.hover]="isFlipped()">
+            <div class="card">
+              <div class="front">
+                <div class="cover">
+                  <img [src]="coverImage()" alt="Cover" />
+                </div>
+                <div class="user">
+                  <img
+                    class="img-circle"
+                    [src]="profileImage()"
+                    alt="Profile"
+                  />
+                </div>
+                <div class="content">
+                  <div class="main">
+                    <h3 class="name">{{ name() }}</h3>
+                    <p class="profession">{{ profession() }}</p>
+                    <p class="text-center">"{{ quote() }}"</p>
+                  </div>
+                  <div class="footer">
+                    <button class="btn btn-simple" (click)="toggleFlip()">
+                      <i class="fa fa-mail-forward"></i> View More
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="back">
+                <div class="header">
+                  <h5 class="motto">"{{ motto() }}"</h5>
+                </div>
+                <div class="content">
+                  <div class="main">
+                    <h4 class="text-center">Skills & Expertise</h4>
+                    <p class="text-center">{{ skills() }}</p>
+
+                    <div class="stats-container">
+                      <div class="stats">
+                        <h4>{{ followers() }}</h4>
+                        <p>Followers</p>
+                      </div>
+                      <div class="stats">
+                        <h4>{{ following() }}</h4>
+                        <p>Following</p>
+                      </div>
+                      <div class="stats">
+                        <h4>{{ projects() }}</h4>
+                        <p>Projects</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="footer">
+                  <button class="btn btn-simple" (click)="toggleFlip()">
+                    <i class="fa fa-reply"></i> Back
+                  </button>
+                  <div class="social-links text-center">
+                    <a [href]="facebookUrl()" class="facebook" target="_blank"
+                      ><i class="fa fa-facebook fa-fw"></i
+                    ></a>
+                    <a [href]="googleUrl()" class="google" target="_blank"
+                      ><i class="fa fa-google-plus fa-fw"></i
+                    ></a>
+                    <a [href]="twitterUrl()" class="twitter" target="_blank"
+                      ><i class="fa fa-twitter fa-fw"></i
+                    ></a>
+                    <a [href]="linkedinUrl()" class="linkedin" target="_blank"
+                      ><i class="fa fa-linkedin fa-fw"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
