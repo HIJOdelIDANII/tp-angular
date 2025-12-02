@@ -1,6 +1,7 @@
 import { Component, input, inject } from '@angular/core';
 import { Cv } from '../../../services/cv.service';
 import { EmbaucheService } from '../../../services/embauche.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-detail',
@@ -10,6 +11,7 @@ import { EmbaucheService } from '../../../services/embauche.service';
 })
 export class DetailComponent {
   private embaucheService = inject(EmbaucheService);
+  private toastr = inject(ToastrService);
 
   cv = input<Cv | null>(null);
 
@@ -17,8 +19,16 @@ export class DetailComponent {
     const currentCv = this.cv();
     if (currentCv) {
       const success = this.embaucheService.embaucher(currentCv);
-      if (!success) {
-        alert('Cette personne est déjà embauchée!');
+      if (success) {
+        this.toastr.success(
+          `${currentCv.firstname} ${currentCv.name} a été embauché(e) avec succès!`,
+          'Embauche réussie'
+        );
+      } else {
+        this.toastr.warning(
+          `${currentCv.firstname} ${currentCv.name} est déjà dans la liste des embauchés!`,
+          'Déjà embauché(e)'
+        );
       }
     }
   }
